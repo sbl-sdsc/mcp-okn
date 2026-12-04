@@ -731,18 +731,18 @@ software, please cite the paper describing that predecessor:
 > Rose, P. W., Good, B. M., Saravia-Butler, A. M., Nelson, C. A., Balhoff, J. P.,
 > Kebede, Y., Whetzel, P. L., Bizon, C., Su, A. I., & Baranzini, S. E. (2026).
 > *mcp-proto-okn: Natural-language access to open scientific knowledge graphs
-> through the Model Context Protocol*. arXiv:2605.30283.
-> <https://arxiv.org/abs/2605.30283>
+> through the Model Context Protocol*. *Bioinformatics Advances*, vbag365.
+> <https://doi.org/10.1093/bioadv/vbag365>
 
 ```bibtex
-@misc{rose2026mcpprotookn,
-  title         = {mcp-proto-okn: Natural-language access to open scientific knowledge graphs through the Model Context Protocol},
-  author        = {Rose, Peter W. and Good, Benjamin M. and Saravia-Butler, Amanda M. and Nelson, Charlotte A. and Balhoff, James P. and Kebede, Yaphet and Whetzel, Patricia L. and Bizon, Christopher and Su, Andrew I. and Baranzini, Sergio E.},
-  year          = {2026},
-  eprint        = {2605.30283},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2605.30283}
+@article{rose2026mcpprotookn,
+  title   = {mcp-proto-okn: Natural-language access to open scientific knowledge graphs through the Model Context Protocol},
+  author  = {Rose, Peter W. and Good, Benjamin M. and Saravia-Butler, Amanda M. and Nelson, Charlotte A. and Balhoff, James P. and Kebede, Yaphet and Whetzel, Patricia L. and Bizon, Christopher and Su, Andrew I. and Baranzini, Sergio E.},
+  journal = {Bioinformatics Advances},
+  year    = {2026},
+  pages   = {vbag365},
+  doi     = {10.1093/bioadv/vbag365},
+  url     = {https://doi.org/10.1093/bioadv/vbag365}
 }
 ```
 
