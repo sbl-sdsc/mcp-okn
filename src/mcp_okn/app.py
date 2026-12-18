@@ -71,6 +71,20 @@ enumeration.
    times out. Find predicates with `get_schema(kg, match=...)`, and an ontology
    term's IRI with `lookup_term(label)`.
 
+QUERY CONSTRUCTION:
+- Prefer a single federated `sparql_query` for a self-contained question rather
+  than splitting it across sequential queries or hard-coding intermediate IDs.
+- Unless the user specifies exact output columns, return each answer entity's
+  IRI alongside its human-readable name or title (not an internal identifier or
+  free-text description), wrapping the name/title in `OPTIONAL` unless the
+  question filters, sorts, or groups on names.
+- Yes/no questions: use an `ASK` query.
+- "How many" questions: return `COUNT(...)` (including when the count is 0).
+- Return only what the question asks for: do not add unrelated columns or
+  aggregate records the user asked to list. Keep explicit limits ("top 5" →
+  `LIMIT 5`), and use `LIMIT 1` for a single top/bottom item ("which X has the
+  most …").
+
 TRANSCRIPTS: Substantive `sparql_query`/`expand_ontology_term` calls are logged
 automatically — but queries that error or return no rows are NOT logged, and you
 can pass `exploratory=True` to `sparql_query` to keep schema-probing or
@@ -80,10 +94,12 @@ particular, the query that ESTABLISHES a cross-KG bridge (the join a headline
 claim rests on) is substantive: run it non-exploratory so it lands in the log,
 and do NOT replace it with exploratory lookups whose result you then hard-code as
 a constant IRI — that leaves the transcript unable to reproduce its own join.
-Call `reset_query_log` at the START of
-an analysis to scope the log, and `create_chat_transcript` at the END to emit a
-reproducible markdown record (prompts, answers, and the verbatim queries +
-results that actually produced findings). For each turn's `answer`, paste your
+When the user (or an active skill) asks for a transcript or reproducible report,
+call `reset_query_log` at the START of the analysis to scope the log, and
+`create_chat_transcript` at the END to emit a reproducible markdown record
+(prompts, answers, and the verbatim queries + results that actually produced
+findings) — do not call them unprompted on simple one-off questions. For each
+turn's `answer`, paste your
 COMPLETE response text as the user saw it — the full report, findings, tables,
 and explanation — NOT a condensed recap. The server only logs tool calls, never
 your prose, so a summarized `answer` is lost detail that cannot be recovered.
