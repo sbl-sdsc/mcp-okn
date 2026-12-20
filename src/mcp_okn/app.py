@@ -52,6 +52,14 @@ Workflow:
    type but key it differently. Judge a graph by its `payload` tags (from
    `list_kgs`), NOT by its name: a graph named for one thing routinely carries
    much more (e.g. `pankgraph` supplies GO; `digcfdekg` is a large gene→trait join).
+3e. When you need a named entity's IRI inside a specific KG (a study, model,
+   site, key event, treatment, …) rather than an `ubergraph` ontology term,
+   call `lookup_class_instances(shortname, class_uri, exact_term=...,
+   fallback_term=...)` instead of `FILTER(CONTAINS/REGEX)` probes in
+   `sparql_query`. To inspect an entity's incoming/outgoing predicates and
+   sample neighbors (or reverse-lookup entities carrying an exact literal),
+   call `explore_entity_relations(shortname, entity_uri_or_literal)` instead of
+   `SELECT ?p ?o` probes. Both are exploratory and not logged.
 
 ABSENCE REQUIRES EVIDENCE (read before reporting that any context type is missing
 or a question is "not reproducible"): for a cross-graph question, first ENUMERATE
