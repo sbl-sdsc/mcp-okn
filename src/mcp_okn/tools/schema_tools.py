@@ -4,13 +4,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from .. import schema, schema_view, session
+from .. import schema, schema_pruner, schema_view, session
 from ..app import ALWAYS_LOAD, mcp
 
 
 @mcp.tool(meta=ALWAYS_LOAD)
 async def get_schema(
-    shortname: str, compact: bool = True, match: str | None = None
+    shortname: str,
+    compact: bool = True,
+    match: str | None = None,
+    question: str | None = None,
 ) -> dict[str, Any]:
     """Get the schema (classes, predicates, edge/node properties) for one KG.
 
@@ -27,6 +30,11 @@ async def get_schema(
             contains it, in full detail, plus the classes they connect. Use it to
             find where a concept lives, or for the rest when `schema_view` says
             the overview was trimmed. It reads metadata, so it is instant.
+        question: Optional brief description of what you are trying to answer.
+            On large KGs (>= 15,000 chars, including >40K graphs like `prokn` and
+            `sawgraph`), prunes the schema to relevant classes, predicates, and
+            cross-KG join keys *before* budget truncation so descriptions stay
+            intact. Omit to get the standard overview.
 
     Returns:
         `{"shortname", "schema": {"classes", "predicates", "edge_properties",
@@ -63,8 +71,14 @@ async def get_schema(
         )
     if match and match.strip():
         result = schema_view.match_schema(result, match)
-    result = schema_view.compact_reply(result, templates=bool(match))
-    return schema_view.fit_to_budget(result, shortname)
+        result = schema_view.compact_reply(result, templates=True)
+        return schema_view.fit_to_budget(result, shortname)
+    compacted = schema_view.compact_reply(result, templates=False)
+    if question and question.strip():
+        compacted = await schema_pruner.maybe_prune_schema(
+            compacted, shortname=shortname, question=question
+        )
+    return schema_view.fit_to_budget(compacted, shortname)
 
 
 @mcp.tool()
