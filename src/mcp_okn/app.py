@@ -25,8 +25,12 @@ Workflow:
 1. Call `list_kgs` to see the available knowledge graphs and their descriptions,
    then choose which one(s) are relevant to the question.
 2. Optionally call `describe_kg` for richer prose context on a chosen KG.
-3. Call `get_schema` for each chosen KG to learn its classes, predicates, and
-   property names BEFORE writing SPARQL — each KG has its own schema.
+3. Call `get_schema(shortname, question=...)` for each chosen KG to learn its
+   classes, predicates, and property names BEFORE writing SPARQL — each KG has
+   its own schema. Passing a brief `question` returns a focused subschema with
+   full descriptions on large KGs when pruning is enabled on the server (small
+   KGs return in full automatically); use `match=...` for follow-up lookups on
+   hidden terms.
 3b. When a predicate's objects are ontology terms (diseases, chemicals, genes),
    call `probe_namespaces(shortname, predicate)` to see which IDENTIFIER SCHEME /
    ontology actually populates them (e.g. DOID vs MONDO, NCBI Gene vs Ensembl vs
