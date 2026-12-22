@@ -24,6 +24,8 @@ from .taxon import TAXON_HUB_KGS, _taxon_source
 from .tools._shared import _OBO_PREFIXES, _to_uri
 from .tools.contrasts_tools import get_valid_contrasts
 from .tools.discovery import describe_kg, get_kg_version, get_server_info, list_kgs
+from .tools.entity_relations import explore_entity_relations
+from .tools.instance_lookup import lookup_class_instances
 from .tools.joins import (
     _complementary_note,
     find_context_sources,
@@ -88,6 +90,7 @@ __all__ = [
     "create_jupyter_notebook",
     "describe_kg",
     "expand_ontology_term",
+    "explore_entity_relations",
     "find_context_sources",
     "find_crosswalks",
     "get_join_strategy",
@@ -102,6 +105,7 @@ __all__ = [
     "latest_transcript_resource",
     "list_crosswalks",
     "list_kgs",
+    "lookup_class_instances",
     "main",
     "mcp",
     "point_to_s2",
